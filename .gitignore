@@ -1,0 +1,71 @@
+# --- Terraform ---
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+# Commit .terraform.lock.hcl and infra/20-session/profiles/*.tfvars
+*.secret.tfvars
+secrets.auto.tfvars
+
+# --- Secrets and credentials ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+kubeconfig
+*.kubeconfig
+.azure/
+local.settings.json
+appsettings.*.local.json
+secrets.json
+
+# --- .NET ---
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+
+# --- Helm ---
+deploy/**/charts/*.tgz
+
+# --- Editors, OS, logs ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# --- Kept local for now (remove a line to start tracking it) ---
+/eval/
+/redteam/
+/detections/
+/docs/
+/evidence/
