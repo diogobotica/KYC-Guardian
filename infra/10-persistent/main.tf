@@ -59,3 +59,22 @@ resource "azurerm_container_registry" "acr" {
   }
   tags = local.tags
 }
+
+resource "azurerm_log_analytics_workspace" "logs" {
+  name                = "log-kyc"
+  resource_group_name = azurerm_resource_group.persistent.name
+  location            = var.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  daily_quota_gb      = 0.5
+  tags                = local.tags
+}
+
+resource "azurerm_application_insights" "appi" {
+  name                = "appi-kyc"
+  resource_group_name = azurerm_resource_group.persistent.name
+  location            = var.location
+  application_type    = "web"
+  workspace_id        = azurerm_log_analytics_workspace.logs.id
+  tags                = local.tags
+}
