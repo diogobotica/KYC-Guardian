@@ -1,1 +1,4 @@
-# TODO: session stack main (state key session.tfstate) (D.3.2)
+resource "azurerm_resource_group" "session" {
+    name = "rg-kyc-session"
+    location = var.location
+}

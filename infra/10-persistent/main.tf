@@ -1,1 +1,4 @@
-# TODO: persistent stack main (state key persistent.tfstate) (D.3.2, D.5)
+resource "azurerm_resource_group" "persistent" {
+    name = "rg-kyc-persistent"
+    location = var.location
+}
