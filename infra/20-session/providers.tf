@@ -1,1 +1,15 @@
-# TODO: session stack providers (state key session.tfstate) (D.3.2)
+terraform {
+  required_version = ">=1.12"
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 5.16"
+    }
+  }
+}
+
+provider "azurerm" {
+  features {
+
+  }
+}

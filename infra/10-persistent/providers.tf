@@ -1,1 +1,15 @@
-# TODO: persistent stack providers (state key persistent.tfstate) (D.3.2, D.5)
+terraform {
+  required_version = ">=1.12"
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 5.16"
+    }
+  }
+}
+
+provider "azurerm" {
+  features {
+
+  }
+}
