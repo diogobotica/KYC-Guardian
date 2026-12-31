@@ -13,7 +13,7 @@ resource "azurerm_resource_group" "persistent" {
   tags     = local.tags
 }
 
-resource "azurerm_key_vault" "key_vault" {
+resource "azurerm_key_vault" "keyvault" {
   name                       = "kv-kyc-7391"
   location                   = azurerm_resource_group.persistent.location
   resource_group_name        = azurerm_resource_group.persistent.name
@@ -21,6 +21,26 @@ resource "azurerm_key_vault" "key_vault" {
   sku_name                   = "standard"
   rbac_authorization_enabled = true
   purge_protection_enabled   = true
+  lifecycle {
+    prevent_destroy = true
+  }
+  tags = local.tags
+}
+resource "azurerm_storage_account" "data" {
+  name                            = "stkycdata7391"
+  resource_group_name             = azurerm_resource_group.persistent.name
+  location                        = var.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  min_tls_version                 = "TLS1_2"
+  https_traffic_only_enabled      = true
+  shared_access_key_enabled       = false
+  allow_nested_items_to_be_public = false
+
+  blob_properties {
+    versioning_enabled = true
+  }
+
   lifecycle {
     prevent_destroy = true
   }
