@@ -46,3 +46,16 @@ resource "azurerm_storage_account" "data" {
   }
   tags = local.tags
 }
+
+resource "azurerm_container_registry" "acr" {
+  name                = "acrkyc7391"
+  resource_group_name = azurerm_resource_group.persistent.name
+  location            = var.location
+  sku                 = "Basic"
+  admin_enabled       = false
+  lifecycle {
+    prevent_destroy = true
+
+  }
+  tags = local.tags
+}
