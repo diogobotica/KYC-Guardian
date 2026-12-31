@@ -3,7 +3,7 @@ terraform {
     resource_group_name  = "rg-kyc-tfstate"
     storage_account_name = "stkyctfstate7391"
     container_name       = "tfstate"
-    key                  = "persistent.tfstate"
+    key                  = "session.tfstate"
     use_azuread_auth     = true
   }
 }
