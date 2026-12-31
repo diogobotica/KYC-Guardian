@@ -1,1 +1,9 @@
-# TODO: persistent stack backend (state key persistent.tfstate) (D.3.2, D.5)
+terraform {
+  backend "azurerm" {
+    resource_group_name  = "rg-kyc-tfstate"
+    storage_account_name = "stkyctfstate7391"
+    container_name       = "tfstate"
+    key                  = "persistent.tfstate"
+    use_azuread_auth     = true
+  }
+}
