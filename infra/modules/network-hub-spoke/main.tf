@@ -40,8 +40,33 @@ resource "azurerm_subnet" "aks" {
 }
 
 resource "azurerm_subnet" "pe" {
-  name                 = "snet-pe"
-  resource_group_name  = var.resource_group_name
-  virtual_network_name = azurerm_virtual_network.spoke.name
-  address_prefixes     = ["10.1.4.0/24"]
+  name                              = "snet-pe"
+  resource_group_name               = var.resource_group_name
+  virtual_network_name              = azurerm_virtual_network.spoke.name
+  address_prefixes                  = ["10.1.4.0/24"]
+  private_endpoint_network_policies = "NetworkSecurityGroupEnabled"
+}
+
+resource "azurerm_network_security_group" "aks" {
+  name                = "nsg-kyc-aks"
+  resource_group_name = var.resource_group_name
+  location            = var.location
+  tags                = var.tags
+}
+
+resource "azurerm_subnet_network_security_group_association" "aks" {
+  subnet_id                 = azurerm_subnet.aks.id
+  network_security_group_id = azurerm_network_security_group.aks.id
+}
+
+resource "azurerm_network_security_group" "pe" {
+  name                = "nsg-kyc-pe"
+  resource_group_name = var.resource_group_name
+  location            = var.location
+  tags                = var.tags
+}
+
+resource "azurerm_subnet_network_security_group_association" "pe" {
+  subnet_id                 = azurerm_subnet.pe.id
+  network_security_group_id = azurerm_network_security_group.pe.id
 }
