@@ -78,3 +78,28 @@ resource "azurerm_application_insights" "appi" {
   workspace_id        = azurerm_log_analytics_workspace.logs.id
   tags                = local.tags
 }
+
+resource "azurerm_consumption_budget_subscription" "monthly" {
+  name            = "budget-kyc"
+  subscription_id = "/subscriptions/${data.azurerm_client_config.current.subscription_id}"
+  amount          = 45
+  time_grain      = "Monthly"
+  time_period {
+    start_date = "2027-01-01T00:00:00Z"
+  }
+  notification {
+    operator       = "GreaterThanOrEqualTo"
+    threshold      = 56
+    contact_emails = [var.alert_email]
+  }
+  notification {
+    operator       = "GreaterThanOrEqualTo"
+    threshold      = 78
+    contact_emails = [var.alert_email]
+  }
+  notification {
+    operator       = "GreaterThanOrEqualTo"
+    threshold      = 93
+    contact_emails = [var.alert_email]
+  }
+}
