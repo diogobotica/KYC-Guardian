@@ -66,3 +66,31 @@ resource "azurerm_subnet_route_table_association" "aks" {
   subnet_id      = var.aks_subnet_id
   route_table_id = azurerm_route_table.aks.id
 }
+
+resource "azurerm_firewall_policy_rule_collection_group" "aks" {
+  name               = "rcg-kyc-aks"
+  firewall_policy_id = azurerm_firewall_policy.policy.id
+  priority           = 200
+
+  application_rule_collection {
+    name     = "allow-aks"
+    priority = 200
+    action   = "Allow"
+
+    rule {
+      name                  = "aks-required"
+      source_addresses      = ["10.1.0.0/22"]
+      destination_fqdn_tags = ["AzureKubernetesService"]
+
+      protocols {
+        type = "Https"
+        port = 443
+      }
+
+      protocols {
+        type = "Http"
+        port = 80
+      }
+    }
+  }
+}
