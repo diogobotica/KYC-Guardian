@@ -17,3 +17,7 @@ variable "subnet_id" {
 variable "mgmt_subnet_id" {
   type = string
 }
+
+variable "aks_subnet_id" {
+  type = string
+}

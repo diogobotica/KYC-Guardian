@@ -45,3 +45,24 @@ resource "azurerm_firewall" "fw" {
     public_ip_address_id = azurerm_public_ip.fw_mgmt.id
   }
 }
+
+resource "azurerm_route_table" "aks" {
+  name                = "rt-kyc-aks"
+  resource_group_name = var.resource_group_name
+  location            = var.location
+  tags                = var.tags
+}
+
+resource "azurerm_route" "default" {
+  name                   = "default-via-firewall"
+  resource_group_name    = var.resource_group_name
+  route_table_name       = azurerm_route_table.aks.name
+  address_prefix         = "0.0.0.0/0"
+  next_hop_type          = "VirtualAppliance"
+  next_hop_in_ip_address = azurerm_firewall.fw.ip_configuration[0].private_ip_address
+}
+
+resource "azurerm_subnet_route_table_association" "aks" {
+  subnet_id      = var.aks_subnet_id
+  route_table_id = azurerm_route_table.aks.id
+}

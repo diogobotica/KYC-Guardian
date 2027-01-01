@@ -28,4 +28,5 @@ module "firewall" {
   subnet_id           = module.network.firewall_subnet_id
   mgmt_subnet_id      = module.network.firewall_mgmt_subnet_id
   count               = var.enable_firewall ? 1 : 0
+  aks_subnet_id       = module.network.aks_subnet_id
 }
