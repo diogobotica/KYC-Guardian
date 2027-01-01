@@ -12,3 +12,10 @@ resource "azurerm_resource_group" "session" {
 
   tags = local.tags
 }
+
+module "network" {
+  source              = "../modules/network-hub-spoke"
+  resource_group_name = azurerm_resource_group.session.name
+  location            = var.location
+  tags                = local.tags
+}
