@@ -19,3 +19,13 @@ module "network" {
   location            = var.location
   tags                = local.tags
 }
+
+module "firewall" {
+  source              = "../modules/firewall"
+  resource_group_name = azurerm_resource_group.session.name
+  location            = var.location
+  tags                = local.tags
+  subnet_id           = module.network.firewall_subnet_id
+  mgmt_subnet_id      = module.network.firewall_mgmt_subnet_id
+  count               = var.enable_firewall ? 1 : 0
+}
