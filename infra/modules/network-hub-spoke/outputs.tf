@@ -9,3 +9,7 @@ output "aks_subnet_id" {
 output "pe_subnet_id" {
   value = azurerm_subnet.pe.id
 }
+
+output "firewall_mgmt_subnet_id" {
+  value = azurerm_subnet.firewall_mgmt.id
+}
