@@ -34,8 +34,7 @@ resource "azurerm_private_endpoint" "kv" {
 
   private_service_connection {
     name                           = "psc-kv"
-    private_connection_resource_id = azurerm_private_dns_zone_virtual_network_link.kv.id
-    subresource_names              = ["vault"]
+    private_connection_resource_id = azurerm_key_vault.demo.id
     is_manual_connection           = false
   }
 
