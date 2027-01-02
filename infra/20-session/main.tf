@@ -30,3 +30,17 @@ module "firewall" {
   count               = var.enable_firewall ? 1 : 0
   aks_subnet_id       = module.network.aks_subnet_id
 }
+
+data "azurerm_client_config" "current" {}
+
+module "pe_demo" {
+  source              = "../modules/pe-demo"
+  resource_group_name = azurerm_resource_group.session.name
+  location            = var.location
+  tags                = local.tags
+  subnet_id           = module.network.pe_subnet_id
+  vnet_id             = module.network.spoke_vnet_id
+  tenant_id           = data.azurerm_client_config.current.tenant_id
+  count               = var.enable_pe_demo ? 1 : 0
+
+}
